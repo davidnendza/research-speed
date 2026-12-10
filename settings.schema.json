@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "id": "speed",
+      "section": "research",
+      "key": "speed",
+      "type": "int",
+      "min": 1,
+      "max": 100,
+      "default": 4,
+      "restart": true,
+      "description": "How many times faster research runs. Whole numbers, 1 to 100, default 4.\n1 = the normal game.\n4 = an 8-hour research takes 2 hours."
+    }
+  ]
+}

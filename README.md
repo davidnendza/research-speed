@@ -24,7 +24,7 @@ Tested in single player. In multiplayer the host's game runs research, so the ho
 
 ## Settings
 
-`settings.default.ini`, section `[research]`:
+Change it in the SWML launcher's settings panel (it checks the values for you), or in `settings.default.ini`, section `[research]`:
 
 - `speed`: how many times faster research runs, 1 to 100, default 4. 1 is the normal game.
 
