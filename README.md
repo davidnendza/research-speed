@@ -32,13 +32,12 @@ Restart the game after changing it.
 
 ## Game updates
 
-Made on Stormworks build PE `0x6b0b0b98`. At start it checks the game code it changes and switches itself off
+Made for Stormworks v1.15.28 (build PE `0x6b17ced0`). At start it checks the game code it changes and switches itself off
 ("Off: ..." in the SWML window) if that code has moved. It never patches code it doesn't recognise.
 
 ## Building from source
 
-- `src/research.cpp`: the mod (C++, built against the [SWML](https://github.com/kiVts/swml) SDK). `gen/` holds empty
-  stand-ins for SWML's per-build headers.
+- `src/research.cpp`: the mod (C++, built against the [SWML](https://github.com/kiVts/swml) SDK 4.9.0 or later).
 - `build.bat`: set `SWML_SDK_DIR` to the SDK folder and `VCVARS` to your `vcvars64.bat`; needs CMake and Ninja.
 - `tools/package.py`: builds the release zip in `dist/` (`--install` also installs it locally).
 

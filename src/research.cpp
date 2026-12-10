@@ -1,7 +1,7 @@
 // Research Speed: career research finishes faster.
 //
-// How (game build 0x6b0b0b98; vault note reference-career-research-save-format):
-// - 0x471d50 sets every research node's time when a world loads (it's called from the scene.xml load, 0x741cf0):
+// How (game build 0x6b17ced0, Stormworks v1.15.28; vault note reference-career-research-save-format):
+// - 0x4d1ee0 sets every research node's time when a world loads (it's called from the scene.xml load, 0x7a1c20):
 //   node+0x40 = (max(1, unlocks) * (depth + 1) + 2) * 18000 ticks. 18000 ticks is 5 minutes at 60 ticks a second.
 // - That 18000 is one instruction, imul eax, r8d, 0x4650. We swap its number for 18000 / speed when the mod loads,
 //   at the main menu, so every world loaded afterwards gets the shorter times. Saves only store ticks done, so
@@ -18,9 +18,10 @@
 #include <string>
 
 namespace {
-constexpr uintptr_t kUnitRva = 0x471ed8;
+constexpr uintptr_t kUnitRva = 0x4d2068; // build 0x6b17ced0 (was 0x471ed8 on 0x6b0b0b98)
 constexpr uint32_t kUnitTicks = 18000;
 // imul eax, r8d, 0x4650 ; mov [rdi+0x40], eax ; cmp dword ptr [rdi+0x3c], -1
+// (bytes read from the build 0x6b17ced0 exe at kUnitRva)
 constexpr uint8_t kExpected[] = {0x41, 0x69, 0xc0, 0x50, 0x46, 0x00, 0x00, 0x89, 0x47, 0x40, 0x83, 0x7f, 0x3c, 0xff};
 
 bool setup() {
