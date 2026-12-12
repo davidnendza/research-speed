@@ -32,7 +32,7 @@ Restart the game after changing it.
 
 ## Game updates
 
-Made for the 2026-12-11 Stormworks update (build PE `0x6b1c07cc`); also runs on v1.15.28 (`0x6b17ced0`). At start it checks the game code it changes and switches itself off
+Made for Stormworks v1.15.32, the 2026-12-12 update (build PE `0x6b1d3ac3`). v1.15.28 and v1.15.29 need version 1.0.3. At start it checks the game code it changes and switches itself off
 ("Off: ..." in the SWML window) if that code has moved. It never patches code it doesn't recognise.
 
 ## Building from source
