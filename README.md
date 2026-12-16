@@ -7,7 +7,9 @@ An SWML mod (Stormworks Mod Loader) for Stormworks.
 
 ## Install
 
-Download `research_speed-<version>.zip` from the [releases](https://github.com/davidnendza/research-speed/releases).
+In the SWML launcher open the **Community** tab, find Research Speed and install it, then start the game through SWML.
+
+Or download `research_speed-<version>.zip` from the [releases](https://github.com/davidnendza/research-speed/releases).
 In the SWML window click **Add Mods...** and pick the zip, then start the game through SWML. The Research Speed line
 in the SWML window should read "OK - research runs 4x faster (applies when a world loads)".
 
@@ -20,7 +22,8 @@ in the SWML window should read "OK - research runs 4x faster (applies when a wor
 - Turn the mod off and the normal times come back on the next load.
 - Research point costs aren't changed.
 
-Tested in single player. In multiplayer the host's game runs research, so the host needs the mod.
+Tested in single player. In multiplayer only the host needs the mod: the host's game runs research, and the host's
+speed setting applies to everyone in that game.
 
 ## Settings
 
@@ -37,7 +40,7 @@ Made for Stormworks v1.15.32, the 2026-12-12 update (build PE `0x6b1d3ac3`). v1.
 
 ## Building from source
 
-- `src/research.cpp`: the mod (C++, built against the [SWML](https://github.com/kiVts/swml) SDK 4.9.0 or later).
+- `src/research.cpp`: the mod (C++, built against the [SWML](https://github.com/kiVts/swml) SDK 4.9.1 or later).
 - `build.bat`: set `SWML_SDK_DIR` to the SDK folder and `VCVARS` to your `vcvars64.bat`; needs CMake and Ninja.
 - `tools/package.py`: builds the release zip in `dist/` (`--install` also installs it locally).
 
@@ -45,6 +48,10 @@ Made for Stormworks v1.15.32, the 2026-12-12 update (build PE `0x6b1d3ac3`). v1.
 
 Its log is `research_speed.log` in `%LOCALAPPDATA%\swml\logs\mods`, or use **Open logs** in the SWML window.
 
+## Changes
+
+- 1.0.5: SWML Community release: MIT licence, mod.ini multiplayer/server, code tidy-ups; no gameplay change.
+
 ## Licence
 
-All rights reserved; you may download and run the official, unmodified releases. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

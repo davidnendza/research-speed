@@ -1,7 +1,6 @@
-﻿// Research Speed: career research finishes faster.
+// Research Speed: career research finishes faster.
 //
-// How (game build 0x6b1d3ac3 v1.15.32, 2026-12-12; was 0x4d2068 on 0x6b17ced0/0x6b1c07cc; vault note
-// reference-career-research-save-format):
+// How (game build 0x6b1d3ac3 v1.15.32, 2026-12-12; was 0x4d2068 on 0x6b17ced0/0x6b1c07cc):
 // - 0x4d30e0 sets every research node's time when a world loads (it's called from the scene.xml load, 0x7a2e30):
 //   node+0x40 = (max(1, unlocks) * (depth + 1) + 2) * 18000 ticks. 18000 ticks is 5 minutes at 60 ticks a second.
 // - That 18000 is one instruction, imul eax, r8d, 0x4650. We swap its number for 18000 / speed when the mod loads,
