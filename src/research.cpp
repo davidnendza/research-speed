@@ -1,7 +1,7 @@
 // Research Speed: career research finishes faster.
 //
-// How (game build 0x6b1d3ac3 v1.15.32, 2026-12-12; was 0x4d2068 on 0x6b17ced0/0x6b1c07cc):
-// - 0x4d30e0 sets every research node's time when a world loads (it's called from the scene.xml load, 0x7a2e30):
+// How (game build 0x6b21ad68, 2026-12-16; was 0x4d3268 on 0x6b1d3ac3, 0x4d2068 on 0x6b17ced0/0x6b1c07cc):
+// - 0x4d4b30 sets every research node's time when a world loads (it's called from the scene.xml load, 0x7a2e30):
 //   node+0x40 = (max(1, unlocks) * (depth + 1) + 2) * 18000 ticks. 18000 ticks is 5 minutes at 60 ticks a second.
 // - That 18000 is one instruction, imul eax, r8d, 0x4650. We swap its number for 18000 / speed when the mod loads,
 //   at the main menu, so every world loaded afterwards gets the shorter times. Saves only store ticks done, so
@@ -18,10 +18,10 @@
 #include <string>
 
 namespace {
-constexpr uintptr_t kUnitRva = 0x4d3268; // build 0x6b1d3ac3 (0x4d2068 on 0x6b17ced0/0x6b1c07cc, 0x471ed8 on 0x6b0b0b98)
+constexpr uintptr_t kUnitRva = 0x4d4cb8; // build 0x6b21ad68 (0x4d3268 on 0x6b1d3ac3, 0x4d2068 on 0x6b17ced0/0x6b1c07cc, 0x471ed8 on 0x6b0b0b98)
 constexpr uint32_t kUnitTicks = 18000;
 // imul eax, r8d, 0x4650 ; mov [rdi+0x40], eax ; cmp dword ptr [rdi+0x3c], -1
-// (same bytes in 0x6b17ced0, 0x6b1c07cc and 0x6b1d3ac3; unique in each)
+// (same bytes in 0x6b17ced0, 0x6b1c07cc, 0x6b1d3ac3 and 0x6b21ad68; unique in each)
 constexpr uint8_t kExpected[] = {0x41, 0x69, 0xc0, 0x50, 0x46, 0x00, 0x00, 0x89, 0x47, 0x40, 0x83, 0x7f, 0x3c, 0xff};
 
 bool setup() {
