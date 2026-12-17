@@ -6,7 +6,11 @@
 // - That 18000 is one instruction, imul eax, r8d, 0x4650. We swap its number for 18000 / speed when the mod loads,
 //   at the main menu, so every world loaded afterwards gets the shorter times. Saves only store ticks done, so
 //   nothing is written into them; turn the mod off and times go back to normal on the next load.
+// - kUnitRva is the address on build 0x6b21ad68; addr_find (game_addrs.h) finds the same instruction on the running
+//   build, so the mod keeps working after a game update unless that code changed.
+#include "addr_find.h"
 #include "game.h"
+#include "game_addrs.h"
 #include "log.h"
 #include "native_patch.h"
 #include "sdk.h"
@@ -15,6 +19,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <cstring>
+#include <iterator>
 #include <string>
 
 namespace {
@@ -25,9 +30,12 @@ constexpr uint32_t kUnitTicks = 18000;
 constexpr uint8_t kExpected[] = {0x41, 0x69, 0xc0, 0x50, 0x46, 0x00, 0x00, 0x89, 0x47, 0x40, 0x83, 0x7f, 0x3c, 0xff};
 
 bool setup() {
-    uint8_t* at = reinterpret_cast<uint8_t*>(game_base() + kUnitRva);
-    swlog("game build %08x", game_build());
-    if (memcmp(at, kExpected, sizeof kExpected) != 0) {
+    const int failed = addr_find::init(game_addrs::kRecipes, game_addrs::kChecks,
+                                       [](const char* name) { swlog("not found: %s", name); });
+    swlog("game build %08x; addresses found at run time (reference build %08x)", game_build(), game_addrs::kRefBuild);
+    if (failed) swlog("%d of %zu game addresses not found", failed, std::size(game_addrs::kRecipes));
+    uint8_t* at = reinterpret_cast<uint8_t*>(addr_find::live(kUnitRva));
+    if (!at || !addr_find::same(kUnitRva, kExpected, sizeof kExpected)) {
         swlog("code at rva %llx doesn't match: off", static_cast<unsigned long long>(kUnitRva));
         mod_status("Off: the game code it needs looks different");
         return true;
