@@ -51,6 +51,8 @@ Its log is `research_speed.log` in `%LOCALAPPDATA%\swml\logs\mods`, or use **Ope
 
 ## Changes
 
+- 1.0.8: the mod no longer asks Windows for the game's module handle (GetModuleHandle) when it starts its address
+  search; it uses the SWML SDK's game_base() instead, which SWML's publishing checks require. Nothing else changed.
 - 1.0.7: game addresses are now found at run time, so the mod keeps working after a game update unless the code it
   relies on changed.
 - 1.0.5: SWML Community release: MIT licence, mod.ini multiplayer/server, code tidy-ups; no gameplay change.
